@@ -1,6 +1,7 @@
 #include <cstdio>
 
 #include "ckengine.h"
+#include "ckphysics.h"
 #include "internal.h"
 
 namespace ckengine
@@ -14,6 +15,9 @@ int ckengine_init(void)
 {
     if (ckengine::initialized)
         return 0;
+
+    if (ckphysics_init() != 0)
+        return -1;
 
     ckengine::initialized = true;
 
@@ -29,6 +33,7 @@ void ckengine_shutdown(void)
 
     std::puts("Cookie Engine: Shutting down...");
 
+    ckphysics_shutdown();
     ckengine::initialized = false;
 }
 
