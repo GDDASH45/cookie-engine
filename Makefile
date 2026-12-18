@@ -5,7 +5,7 @@ LDFLAGS = -shared
 
 TARGET = libckengine.so
 
-SRCS = src/engine.cpp src/physics.cpp
+SRCS = src/engine.cpp src/physics.cpp src/filesystem.cpp
 OBJS = $(SRCS:.cpp=.o)
 
 all: $(TARGET)
